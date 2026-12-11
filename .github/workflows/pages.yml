@@ -1,0 +1,55 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://carfmradio.support
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+          NEXT_PUBLIC_GA4_ID: ${{ vars.GA4_ID }}
+          NEXT_PUBLIC_GOOGLE_ADS_ID: ${{ vars.GOOGLE_ADS_ID }}
+          NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL: ${{ vars.GOOGLE_ADS_FORM_LABEL }}
+          NEXT_PUBLIC_PROVIDER_NAME: ${{ vars.PROVIDER_NAME }}
+          NEXT_PUBLIC_PROVIDER_URL: ${{ vars.PROVIDER_URL }}
+          NEXT_PUBLIC_RELATIONSHIP_TYPE: ${{ vars.RELATIONSHIP_TYPE }}
+          NEXT_PUBLIC_AUTHORIZED_REPRESENTATIVE: ${{ vars.AUTHORIZED_REPRESENTATIVE }}
+          NEXT_PUBLIC_PAYMENT_RECIPIENT: ${{ vars.PAYMENT_RECIPIENT }}
+          NEXT_PUBLIC_FULFILLED_BY: ${{ vars.FULFILLED_BY }}
+          NEXT_PUBLIC_ACCOUNT_MANAGED_BY: ${{ vars.ACCOUNT_MANAGED_BY }}
+          NEXT_PUBLIC_ACCOUNT_SUPPORT_URL: ${{ vars.ACCOUNT_SUPPORT_URL }}
+          NEXT_PUBLIC_ACCOUNT_SUPPORT_PHONE: ${{ vars.ACCOUNT_SUPPORT_PHONE }}
+          NEXT_PUBLIC_RECEIVES_COMMISSION: ${{ vars.RECEIVES_COMMISSION }}
+          NEXT_PUBLIC_CALLS_RECORDED: ${{ vars.CALLS_RECORDED }}
+          NEXT_PUBLIC_BUSINESS_HOURS: ${{ vars.BUSINESS_HOURS }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          NEXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

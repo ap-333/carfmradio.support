@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 96" role="img" aria-label="Car FM Radio Support">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 66c6-16 14-24 28-26l16-12c4-3 8-4 14-4h8c8 0 13 3 17 9l8 12c6 2 11 8 11 16v5H6z" fill="#8a4dff" stroke="none"/>
+<path d="M30 40l14-9c3-2 6-3 10-3h8v12z" fill="#000" opacity=".35" stroke="none"/>
+<circle cx="30" cy="70" r="9" fill="#000" stroke="#fff" stroke-width="4"/><circle cx="76" cy="70" r="9" fill="#000" stroke="#fff" stroke-width="4"/>
+<path d="M86 22a22 22 0 0 1 12 18" stroke="#ffc629" stroke-width="4.5"/><path d="M92 10a38 38 0 0 1 20 30" stroke="#ffc629" stroke-width="4.5" opacity=".6"/>
+</g>
+<text x="126" y="46" font-family="Manrope, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="1" fill="#fff">CAR FM RADIO</text>
+<text x="127" y="74" font-family="Manrope, Inter, Helvetica, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="7" fill="#ffc629">SUPPORT</text>
+</svg>
