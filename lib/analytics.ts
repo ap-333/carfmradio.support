@@ -19,9 +19,9 @@ declare global {
  * has not accepted analytics cookies (the gtag script is not loaded in that case).
  *
  * NOTE: phone_call_click / hero_call_click / mobile_call_click record INTENT only
- * (a tap on a tel: link). They are never sent to Google Ads as conversions.
- * Qualified/completed calls must be measured from call-provider data (e.g. call
- * length from the carrier or a call-tracking platform) and imported separately.
+ * (a tap on a tel: link). With config.analytics.fireConversionOnCallClick enabled the
+ * tap is also reported as an Ads conversion. Qualified/completed calls are best measured
+ * from call-provider data (e.g. call length) and imported separately.
  */
 export function track(event: EventName, params: Record<string, string | number> = {}) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;

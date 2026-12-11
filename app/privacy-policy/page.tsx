@@ -49,7 +49,7 @@ export default function Page() {
           <>
             <p>With your consent, we use Google Tag Manager, which loads Google Analytics and Google Ads measurement tags, to understand how people use the site and how our advertising performs. These tags are not loaded unless you select &ldquo;Accept analytics&rdquo; on the banner. If you select &ldquo;Decline&rdquo;, they do not load. Your choice is stored in your browser&apos;s local storage on your device so we remember it.</p>
             <p>We also treat a Global Privacy Control browser signal as a decline: if your browser sends it, these tags do not load.</p>
-            <p>Tapping a phone number on the site is recorded only as an interest signal. It is not treated as a completed call or purchase.</p>
+            <p>If you accept these cookies, tapping a phone number or call button on the site, or submitting a contact form, is reported to Google Ads as a conversion event. A tap shows that you chose to call; it does not mean a call connected or that you bought anything.</p>
           </>
         ) : (
           <p>This website does not currently load analytics or advertising measurement tags. If that changes, they will load only after you consent, and we will update this section.</p>

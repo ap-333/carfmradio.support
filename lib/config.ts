@@ -55,10 +55,10 @@ export const analytics = {
   /** Google Ads conversion action "CFW-CFR-$6.66". */
   adsConversionLabel: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL) ?? "gH8hCIuJkModEMfXn7JF",
   /**
-   * Whether a tap on a phone link also reports the Ads conversion above. Off by default:
-   * a tap is only an intent signal, not a completed call. Contact-form submissions always report it.
+   * Whether a tap on a phone link also reports the Ads conversion above (enabled by the owner).
+   * Note a tap measures intent, not a connected call; contact-form submissions always report it too.
    */
-  fireConversionOnCallClick: false,
+  fireConversionOnCallClick: true,
 } as const;
 
 export const relationshipLabels: Record<RelationshipType, string> = {
