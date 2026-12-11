@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageEnd, PageHero } from "@/components/PageShell";
 import { LegalBody } from "@/components/Legal";
-import { analytics, commercial, site } from "@/lib/config";
+import { addressLine, analytics, commercial, site } from "@/lib/config";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata("/privacy-policy");
@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <PageHero path="/privacy-policy" title="Privacy Policy" intro={`How ${site.legalEntity} collects, uses and protects information through ${site.name}.`} cta={false} />
       <LegalBody updated="December 11, 2026">
-        <p>This Privacy Policy explains how {site.legalEntity} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), which operates {site.name} at {site.domain}, handles personal information. It applies to this website and to calls with our sales representatives. By using the site you acknowledge this policy.</p>
+        <p>This Privacy Policy explains how {site.legalEntity} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), of {addressLine}, which operates {site.name} at {site.domain}, handles personal information. It applies to this website and to calls with our sales representatives. By using the site you acknowledge this policy.</p>
 
         <h2>1. Who we are</h2>
         <p>{site.name} is an independent automotive entertainment sales and assistance business operated by {site.legalEntity}. We are not the subscription provider and we do not manage subscriber accounts. See our <Link href="/advertiser-disclosure">Advertiser Disclosure</Link> for the commercial relationships involved. You can reach us at <a href={site.phone.href}>{site.phone.display}</a>.</p>
@@ -40,9 +40,9 @@ export default function Page() {
         <p>When you submit our contact form, the information you enter is transmitted over an encrypted connection to the service we use to receive and manage inquiries. We use it to reply to you. We apply basic spam protection (such as a hidden field and submission-timing checks), which do not collect additional personal information.</p>
 
         <h2>5. Telephone interactions</h2>
-        {rec === true && <p>Calls to us may be recorded and monitored for quality, training and record-keeping. We tell you at the start of the call, and where the law requires your consent to record, we ask for it before recording.</p>}
+        {rec === true && <p>Calls to us may be recorded and monitored for quality, training and record-keeping. We tell you at the start of the call, and where the law requires your consent to record, we ask for it before recording. Texas law permits recording a call when at least one participant consents, but the laws of some other states require every participant to consent, so we always tell you first.</p>}
         {rec === false && <p>We do not record inbound calls. Representatives may take notes about your inquiry so they can help you. Your carrier, and any call-handling or call-analytics service we use, may log call metadata such as the number, date and duration.</p>}
-        {rec === undefined && <p>Representatives may take notes about your call so they can help you. Our telephone service provider, and any call-handling or call-analytics service we use, may log call metadata such as the calling number, date and duration. If we ever record the content of a call, we will tell you at the start of the call and, where the law requires, obtain your consent before recording.</p>}
+        {rec === undefined && <p>Representatives may take notes about your call so they can help you. Our telephone service provider, and any call-handling or call-analytics service we use, may log call metadata such as the calling number, date and duration. If we ever record the content of a call, we will tell you at the start of the call and, where the law requires, obtain your consent before recording. Texas law permits recording a call when at least one participant consents, but the laws of some other states require every participant to consent, so we would always tell you first.</p>}
 
         <h2>6. Cookies and analytics</h2>
         {hasAnalytics ? (
@@ -72,19 +72,35 @@ export default function Page() {
         <p>We keep personal information only as long as needed for the purposes in this policy, including to respond to you, to keep reasonable business and legal records, and to resolve disputes, and then we delete or de-identify it. Retention periods depend on the type of information and on legal requirements, so we do not publish a single fixed period.</p>
 
         <h2>9. Data security</h2>
-        <p>We use reasonable administrative, technical and physical safeguards, including encrypted (HTTPS) connections and limiting access to information to people who need it. No method of transmission or storage is completely secure, and we cannot guarantee absolute security. We have not obtained any security or compliance certifications and make no claim of certification.</p>
+        <p>We use reasonable administrative, technical and physical safeguards, including encrypted (HTTPS) connections and limiting access to information to people who need it. No method of transmission or storage is completely secure, and we cannot guarantee absolute security. We have not obtained any security or compliance certifications and make no claim of certification. If a breach of system security affects sensitive personal information, we will notify affected individuals and regulators as required by law, including Chapter 521 of the Texas Business &amp; Commerce Code.</p>
 
         <h2>10. Your privacy rights</h2>
-        <p>Depending on the state where you live (for example, California, Colorado, Connecticut, Virginia and others), you may have the right to:</p>
+        <p>We are located in Texas, and we extend the rights below to all U.S. consumers, whether or not a particular state law requires it. For Texas residents these rights come from the Texas Data Privacy and Security Act (Chapter 541 of the Texas Business &amp; Commerce Code). Depending on where you live, you may have the right to:</p>
         <ul>
-          <li>Know what personal information we collect, use, disclose and retain, and request a copy.</li>
-          <li>Correct inaccurate personal information.</li>
-          <li>Delete personal information, subject to legal exceptions.</li>
-          <li>Opt out of the sale or sharing of personal information and of targeted advertising (see Sections 6 and 7).</li>
-          <li>Not be treated unfavorably for exercising your rights.</li>
+          <li><strong>Confirm and access:</strong> ask whether we process your personal data and obtain a copy, in a portable format where feasible.</li>
+          <li><strong>Correct</strong> inaccuracies in your personal data.</li>
+          <li><strong>Delete</strong> personal data you provided or that we obtained about you, subject to legal exceptions.</li>
+          <li><strong>Opt out</strong> of the sale of personal data, of targeted advertising, and of profiling in furtherance of decisions with legal or similarly significant effects. We do not sell personal data and do not profile. Declining cookies, or sending a Global Privacy Control signal, opts you out of the advertising measurement described in Sections 6 and 7.</li>
+          <li><strong>Not be discriminated against</strong> for exercising these rights.</li>
         </ul>
-        <p>To make a request, call <a href={site.phone.href}>{site.phone.display}</a> and ask for a privacy request, or use the <Link href="/contact-us">contact page</Link> when the online form is available. We will verify your identity by matching information you give us with information we hold, and we will respond within the time required by law (generally within 45 days, which can be extended once where permitted). You may use an authorized agent, and we may require proof of authorization. If we deny a request, you may appeal by contacting us and asking for a review, and you may also contact your state attorney general.</p>
-        <p><strong>California residents:</strong> in the past 12 months we have collected identifiers (name, email address, IP address), internet activity, and the information you give us about your inquiry; we have not sold personal information and we share it only as described in Section 7.</p>
+        <h3>How to make a request</h3>
+        <p>You can submit a request in any of these ways:</p>
+        <ul>
+          <li>Call <a href={site.phone.href}>{site.phone.display}</a> and ask for a privacy request.</li>
+          <li>Write to: {site.legalEntity}, Attn: Privacy Requests, {addressLine}.</li>
+          <li>Use the <Link href="/contact-us">contact page</Link> when the online form is available.</li>
+        </ul>
+        <p>We will verify your identity by matching details you give us with information we hold, and we may ask for more if we cannot verify you. You may designate an authorized agent. We will respond within 45 days of receiving a request, and may extend that once by up to 45 more days when reasonably necessary, in which case we will tell you why. You may make a request free of charge up to twice in a 12-month period.</p>
+        <h3>Appeals</h3>
+        <p>If we decline to act on your request, we will tell you why. You may appeal by calling or writing to us at the contact details above and saying you are appealing. We will respond to the appeal in writing within 60 days and explain our decision. If you are not satisfied with the result, Texas residents may submit a complaint to the Texas Attorney General at <a href="https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint" rel="noopener noreferrer">texasattorneygeneral.gov</a>, and residents of other states may contact their state attorney general.</p>
+        <h3>Categories of personal data</h3>
+        <ul>
+          <li><strong>Identifiers and contact details</strong> (name, email address, phone number, IP address): used to respond to you and run the site; may be disclosed to our service providers and, at your request, to the subscription provider.</li>
+          <li><strong>Inquiry content</strong> (messages and call details, such as vehicle and package interest): used to assist you; disclosed to our service providers and, at your request, to the provider.</li>
+          <li><strong>Internet and device activity</strong> (pages viewed, browser, device): used for security and, if you consent, analytics; disclosed to Google only if you accept analytics cookies.</li>
+        </ul>
+        <p>We do not knowingly process sensitive personal data (such as precise geolocation, biometric data, health information or government ID numbers) and ask you not to send it to us. We do not sell sensitive data or personal data.</p>
+        <p><strong>California residents:</strong> in the past 12 months we have collected identifiers (name, email address, IP address), internet activity, and the information you give us about your inquiry. We have not sold personal information and we share it only as described in Section 7.</p>
 
         <h2>11. Children</h2>
         <p>Our services are for adults. We do not knowingly collect personal information from children under 16. If you believe a child has given us information, contact us and we will delete it.</p>
@@ -93,7 +109,7 @@ export default function Page() {
         <p>We may update this policy. We will post the new version on this page with a new effective date. Material changes will be highlighted here.</p>
 
         <h2>13. Contact</h2>
-        <p>{site.legalEntity}, doing business as {site.name}. Phone: <a href={site.phone.href}>{site.phone.display}</a>.</p>
+        <p>{site.legalEntity}, doing business as {site.name}<br />{addressLine}<br />Phone: <a href={site.phone.href}>{site.phone.display}</a></p>
       </LegalBody>
       <PageEnd location="privacy" cta={false} />
     </>

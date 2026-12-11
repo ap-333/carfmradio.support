@@ -48,6 +48,13 @@ export default function Footer() {
                 <span className="block text-sm">Legal company</span>
                 <span className="font-semibold text-ink">{site.legalEntity}</span>
               </li>
+              <li>
+                <span className="block text-sm">Business address</span>
+                <address className="not-italic font-semibold text-ink">
+                  {site.address.line1}<br />
+                  {site.address.city}, {site.address.region} {site.address.postalCode}
+                </address>
+              </li>
             </ul>
           </div>
         </div>

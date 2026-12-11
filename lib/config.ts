@@ -26,6 +26,15 @@ export const site = {
   },
   // Only shown when set. Never invent hours.
   businessHours: env(process.env.NEXT_PUBLIC_BUSINESS_HOURS),
+  address: {
+    line1: "103 W Mayberry St",
+    city: "Laredo",
+    region: "TX",
+    regionName: "Texas",
+    postalCode: "78041-3167",
+    country: "US",
+    county: "Webb County",
+  },
   tagline: "Automotive radio subscription assistance",
   description:
     "Explore automotive radio subscription options, discover available entertainment packages and speak with an independent sales representative.",
@@ -33,6 +42,9 @@ export const site = {
 
 /** Absolute URL for a site path, always with a trailing slash to match the hosted URLs. */
 export const absUrl = (path: string) => `${site.url}${path === "/" ? "/" : path.replace(/\/$/, "") + "/"}`;
+
+/** One-line mailing address, derived from site.address. */
+export const addressLine = `${site.address.line1}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 
 export const analytics = {
   ga4Id: env(process.env.NEXT_PUBLIC_GA4_ID),

@@ -11,7 +11,7 @@ export const metadata = buildMetadata("/contact-us");
 export default function Page() {
   return (
     <>
-      <PageHero path="/contact-us" title="Contact us" intro="The fastest way to reach us is by phone. You can also send an inquiry and we'll reply by email." cta={false} />
+      <PageHero path="/contact-us" title="Contact us" intro="The fastest way to reach us is by phone. You can also send an inquiry or write to us at our business address." cta={false} />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div className="space-y-6">
@@ -28,6 +28,7 @@ export default function Page() {
               <dl className="mt-3 space-y-2">
                 <div><dt className="text-sm text-muted">Business name</dt><dd className="font-bold">{site.name}</dd></div>
                 <div><dt className="text-sm text-muted">Legal entity</dt><dd className="font-bold">{site.legalEntity}</dd></div>
+                <div><dt className="text-sm text-muted">Business address</dt><dd className="font-bold"><address className="not-italic">{site.address.line1}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</address></dd></div>
                 <div><dt className="text-sm text-muted">Phone</dt><dd className="font-bold">{site.phone.display}</dd></div>
               </dl>
             </div>

@@ -30,6 +30,14 @@ export const organizationJsonLd = {
   legalName: site.legalEntity,
   url: site.url,
   description: site.description,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.line1,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
   areaServed: "US",
   contactPoint: [
     {

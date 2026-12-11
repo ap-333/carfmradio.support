@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CommercialDisclosure } from "@/components/DisclosureNotice";
 import { LegalBody } from "@/components/Legal";
 import { PageEnd, PageHero, Section } from "@/components/PageShell";
-import { commercial, site } from "@/lib/config";
+import { addressLine, commercial, site } from "@/lib/config";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata("/advertiser-disclosure");
@@ -17,7 +17,7 @@ export default function Page() {
       </Section>
       <LegalBody updated="December 11, 2026">
         <h2>Who owns and operates this website</h2>
-        <p>{site.name} ({site.domain}) is owned and operated by {site.legalEntity}.</p>
+        <p>{site.name} ({site.domain}) is owned and operated by {site.legalEntity}, located in {site.address.city}, {site.address.regionName}.</p>
         <h2>What services we offer</h2>
         <p>We provide information about automotive radio subscription options and sales assistance by telephone. We help you understand packages, pricing and enrollment steps.</p>
         <h2>Do we receive commissions?</h2>
@@ -29,7 +29,7 @@ export default function Page() {
         <h2>Independent business disclosure</h2>
         <p>{site.name} is an independently operated sales and assistance business operated by {site.legalEntity}. This website is not the official website of any radio broadcaster, automotive manufacturer or subscription service provider. We are not affiliated with or endorsed by any third-party company unless expressly stated. We do not claim to be an authorized dealer, official representative or exclusive partner of any company.</p>
         <h2>How to contact us</h2>
-        <p>Call <a href={site.phone.href}>{site.phone.display}</a> or use our <Link href="/contact-us">contact page</Link>.</p>
+        <p>Call <a href={site.phone.href}>{site.phone.display}</a>, use our <Link href="/contact-us">contact page</Link>, or write to {site.legalEntity}, {addressLine}.</p>
       </LegalBody>
       <PageEnd location="advertiser_disclosure" cta={false} />
     </>
