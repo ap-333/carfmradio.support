@@ -29,11 +29,20 @@ export function track(event: EventName, params: Record<string, string | number> 
 }
 
 /**
- * Google Ads conversion for a COMPLETED contact-form submission only.
- * Requires NEXT_PUBLIC_GOOGLE_ADS_ID and NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL.
+ * Reports the Google Ads conversion action (CFW-CFR-$6.66). Equivalent to the
+ * gtag_report_conversion() snippet from Google Ads, except it never blocks navigation:
+ * if tags are not loaded (no consent), it silently does nothing and any link still works.
  */
-export function trackFormLeadConversion() {
+export function reportAdsConversion() {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
-  if (!analytics.adsId || !analytics.adsFormLabel) return;
-  window.gtag("event", "conversion", { send_to: `${analytics.adsId}/${analytics.adsFormLabel}` });
+  if (!analytics.adsId || !analytics.adsConversionLabel) return;
+  window.gtag("event", "conversion", { send_to: `${analytics.adsId}/${analytics.adsConversionLabel}` });
+}
+
+/** Completed contact-form submission: a real lead. */
+export const trackFormLeadConversion = reportAdsConversion;
+
+/** Phone-link tap: reports the conversion only if fireConversionOnCallClick is enabled. */
+export function trackCallTapConversion() {
+  if (analytics.fireConversionOnCallClick) reportAdsConversion();
 }

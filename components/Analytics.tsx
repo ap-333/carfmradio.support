@@ -12,7 +12,7 @@ type Choice = "granted" | "denied" | null;
  * Google tags are only injected after "Accept analytics".
  */
 export default function Analytics() {
-  const configured = Boolean(analytics.ga4Id || analytics.adsId);
+  const configured = Boolean(analytics.gtmId || analytics.ga4Id || analytics.adsId);
   const [choice, setChoice] = useState<Choice>(null);
   const [ready, setReady] = useState(false);
 
@@ -36,11 +36,28 @@ export default function Analytics() {
   }
 
   if (!configured) return null;
-  const primary = analytics.ga4Id ?? analytics.adsId!;
+  const primary = (analytics.ga4Id ?? analytics.adsId)!;
 
   return (
     <>
-      {choice === "granted" && (
+      {choice === "granted" && analytics.gtmId && (
+        <>
+          <Script id="gtm-init" strategy="afterInteractive">{`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            window.gtag_report_conversion = function (url) {
+              var callback = function () { if (typeof url !== 'undefined') { window.location = url; } };
+              gtag('event', 'conversion', { 'send_to': '${analytics.adsId}/${analytics.adsConversionLabel}', 'event_callback': callback });
+              return false;
+            };
+          `}</Script>
+          <Script src={`https://www.googletagmanager.com/gtm.js?id=${analytics.gtmId}`} strategy="afterInteractive" />
+        </>
+      )}
+      {choice === "granted" && !analytics.gtmId && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${primary}`} strategy="afterInteractive" />
           <Script id="gtag-init" strategy="afterInteractive">{`
@@ -57,7 +74,7 @@ export default function Analytics() {
         <div role="dialog" aria-label="Analytics cookies" className="fixed inset-x-3 bottom-24 z-[60] mx-auto max-w-xl rounded-2xl border border-line bg-card p-5 shadow-2xl lg:bottom-6 lg:left-6 lg:right-auto">
           <p className="text-sm leading-relaxed text-muted">
             We use analytics and advertising measurement cookies to understand how the site performs. They load only if you accept. See our{" "}
-            <a href="/privacy-policy" className="font-semibold text-accent underline">Privacy Policy</a>.
+            <a href="/privacy-policy/" className="font-semibold text-accent underline">Privacy Policy</a>.
           </p>
           <div className="mt-4 flex gap-3">
             <button onClick={() => decide("denied")} className="min-h-11 flex-1 rounded-full border border-line px-4 font-bold">Decline</button>

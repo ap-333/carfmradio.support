@@ -8,7 +8,7 @@ export const metadata = buildMetadata("/privacy-policy");
 
 export default function Page() {
   const rec = commercial.callsRecorded;
-  const hasAnalytics = Boolean(analytics.ga4Id || analytics.adsId);
+  const hasAnalytics = Boolean(analytics.gtmId || analytics.ga4Id || analytics.adsId);
   return (
     <>
       <PageHero path="/privacy-policy" title="Privacy Policy" intro={`How ${site.legalEntity} collects, uses and protects information through ${site.name}.`} cta={false} />
@@ -47,7 +47,7 @@ export default function Page() {
         <h2>6. Cookies and analytics</h2>
         {hasAnalytics ? (
           <>
-            <p>With your consent, we use Google Analytics and Google Ads measurement tags to understand how people use the site and how our advertising performs. These tags are not loaded unless you select &ldquo;Accept analytics&rdquo; on the banner. If you select &ldquo;Decline&rdquo;, they do not load. Your choice is stored in your browser&apos;s local storage on your device so we remember it.</p>
+            <p>With your consent, we use Google Tag Manager, which loads Google Analytics and Google Ads measurement tags, to understand how people use the site and how our advertising performs. These tags are not loaded unless you select &ldquo;Accept analytics&rdquo; on the banner. If you select &ldquo;Decline&rdquo;, they do not load. Your choice is stored in your browser&apos;s local storage on your device so we remember it.</p>
             <p>We also treat a Global Privacy Control browser signal as a decline: if your browser sends it, these tags do not load.</p>
             <p>Tapping a phone number on the site is recorded only as an interest signal. It is not treated as a completed call or purchase.</p>
           </>
@@ -61,7 +61,7 @@ export default function Page() {
         <ul>
           <li>Service providers that help us run the site and handle inquiries (for example, hosting, email, telephone and customer-relationship tools), who may use it only to provide services to us.</li>
           <li>The subscription provider, when you ask us to help you enroll or ask about your account.</li>
-          <li>Google, only if you accept analytics and advertising cookies.</li>
+          <li>Google (including Google Tag Manager, Analytics and Ads), only if you accept analytics and advertising cookies.</li>
           <li>Authorities or other parties when required by law or to protect rights, safety and security.</li>
           <li>A buyer or successor in a merger, acquisition or sale of our business.</li>
         </ul>

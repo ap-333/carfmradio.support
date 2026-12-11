@@ -2,7 +2,7 @@
 
 import { Phone } from "lucide-react";
 import { site } from "@/lib/config";
-import { track, type EventName } from "@/lib/analytics";
+import { track, trackCallTapConversion, type EventName } from "@/lib/analytics";
 
 type Props = {
   label?: string;
@@ -32,7 +32,10 @@ export default function CallButton({
   return (
     <a
       href={site.phone.href}
-      onClick={() => track(event, { location, link_url: site.phone.href })}
+      onClick={() => {
+        track(event, { location, link_url: site.phone.href });
+        trackCallTapConversion();
+      }}
       className={`inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-extrabold tracking-tight transition-colors ${
         size === "lg" ? "px-8 py-4 text-lg" : "px-6 py-3 text-base"
       } ${variants[variant]} ${className}`}

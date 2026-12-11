@@ -48,10 +48,17 @@ export const absUrl = (path: string) => `${site.url}${path === "/" ? "/" : path.
 export const addressLine = `${site.address.line1}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 
 export const analytics = {
+  /** Google Tag Manager container. When set, GTM is the only Google tag loaded (after consent). */
+  gtmId: env(process.env.NEXT_PUBLIC_GTM_ID) ?? "GTM-PXFDQCBD",
   ga4Id: env(process.env.NEXT_PUBLIC_GA4_ID),
-  adsId: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID),
-  /** Conversion label for completed contact-form leads only. */
-  adsFormLabel: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL),
+  adsId: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID) ?? "AW-18627423175",
+  /** Google Ads conversion action "CFW-CFR-$6.66". */
+  adsConversionLabel: env(process.env.NEXT_PUBLIC_GOOGLE_ADS_FORM_LABEL) ?? "gH8hCIuJkModEMfXn7JF",
+  /**
+   * Whether a tap on a phone link also reports the Ads conversion above. Off by default:
+   * a tap is only an intent signal, not a completed call. Contact-form submissions always report it.
+   */
+  fireConversionOnCallClick: false,
 } as const;
 
 export const relationshipLabels: Record<RelationshipType, string> = {
