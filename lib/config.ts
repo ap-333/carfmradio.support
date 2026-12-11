@@ -18,6 +18,7 @@ export const site = {
   domain: "carfmradio.support",
   url: env(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://carfmradio.support",
   legalEntity: "VELADIGITAL SERVICES LLC",
+  legalEntityType: "a Texas limited liability company",
   copyrightYear: 2026,
   phone: {
     display: "(888) 710-5975",

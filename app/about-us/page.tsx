@@ -16,7 +16,7 @@ export default function Page() {
           <p>{site.name} is an independently operated automotive entertainment sales and assistance business operated by {site.legalEntity}.</p>
           <p>Our objective is to help consumers understand automotive radio subscription options and connect with the appropriate sales and enrollment channels.</p>
           <p>We value transparent communication, accurate product information and informed purchasing decisions.</p>
-          <p>We are based in {site.address.city}, {site.address.regionName}. Our business address is {site.address.line1}, {site.address.city}, {site.address.region} {site.address.postalCode}.</p>
+          <p>{site.legalEntity} is {site.legalEntityType} based in {site.address.city}, {site.address.regionName}. Our business address is {site.address.line1}, {site.address.city}, {site.address.region} {site.address.postalCode}.</p>
           <p>To see who provides the subscription and how we are paid, read our <Link href="/advertiser-disclosure" className="font-semibold text-accent underline">Advertiser Disclosure</Link>.</p>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">

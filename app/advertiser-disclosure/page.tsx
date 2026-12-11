@@ -17,7 +17,7 @@ export default function Page() {
       </Section>
       <LegalBody updated="December 11, 2026">
         <h2>Who owns and operates this website</h2>
-        <p>{site.name} ({site.domain}) is owned and operated by {site.legalEntity}, located in {site.address.city}, {site.address.regionName}.</p>
+        <p>{site.name} ({site.domain}) is owned and operated by {site.legalEntity}, {site.legalEntityType} located in {site.address.city}, {site.address.regionName}.</p>
         <h2>What services we offer</h2>
         <p>We provide information about automotive radio subscription options and sales assistance by telephone. We help you understand packages, pricing and enrollment steps.</p>
         <h2>Do we receive commissions?</h2>

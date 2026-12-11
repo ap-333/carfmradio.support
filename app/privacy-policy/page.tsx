@@ -13,7 +13,7 @@ export default function Page() {
     <>
       <PageHero path="/privacy-policy" title="Privacy Policy" intro={`How ${site.legalEntity} collects, uses and protects information through ${site.name}.`} cta={false} />
       <LegalBody updated="December 11, 2026">
-        <p>This Privacy Policy explains how {site.legalEntity} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), of {addressLine}, which operates {site.name} at {site.domain}, handles personal information. It applies to this website and to calls with our sales representatives. By using the site you acknowledge this policy.</p>
+        <p>This Privacy Policy explains how {site.legalEntity}, {site.legalEntityType} with its principal office at {addressLine} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), which operates {site.name} at {site.domain}, handles personal information. It applies to this website and to calls with our sales representatives. By using the site you acknowledge this policy.</p>
 
         <h2>1. Who we are</h2>
         <p>{site.name} is an independent automotive entertainment sales and assistance business operated by {site.legalEntity}. We are not the subscription provider and we do not manage subscriber accounts. See our <Link href="/advertiser-disclosure">Advertiser Disclosure</Link> for the commercial relationships involved. You can reach us at <a href={site.phone.href}>{site.phone.display}</a>.</p>
