@@ -33,6 +33,7 @@ export default function Header() {
   }, [open]);
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 pt-[env(safe-area-inset-top)] backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-3 px-4 sm:px-6 lg:h-[72px] xl:px-8">
         <Logo />
@@ -69,25 +70,26 @@ export default function Header() {
           </button>
         </div>
       </div>
-      {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] bottom-0 overflow-y-auto overscroll-contain bg-bg px-4 pb-28 pt-4 min-[1320px]:hidden">
-          <nav aria-label="Mobile">
-            <ul className="divide-y divide-line">
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <Link
-                    href={n.href}
-                    aria-current={pathname === n.href ? "page" : undefined}
-                    className={`flex min-h-14 items-center text-lg font-bold ${pathname === n.href ? "text-accent" : ""}`}
-                  >
-                    {n.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      )}
     </header>
+    {open && (
+      <div id="mobile-menu" className="fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] bottom-0 z-[39] lg:top-[calc(4.5rem+env(safe-area-inset-top))] overflow-y-auto overscroll-contain bg-bg px-4 pb-28 pt-4 min-[1320px]:hidden">
+        <nav aria-label="Mobile">
+          <ul className="divide-y divide-line">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <Link
+                  href={n.href}
+                  aria-current={pathname === n.href ? "page" : undefined}
+                  className={`flex min-h-14 items-center text-lg font-bold ${pathname === n.href ? "text-accent" : ""}`}
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    )}
+    </>
   );
 }
