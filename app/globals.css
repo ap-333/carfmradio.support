@@ -37,9 +37,9 @@ body {
 .glow-blue { background: radial-gradient(60% 60% at 50% 40%, rgba(138,77,255,.28), transparent 70%); }
 
 @keyframes needle { 0% { transform: translateX(0) } 50% { transform: translateX(46px) } 100% { transform: translateX(0) } }
-.needle { animation: needle 9s ease-in-out infinite; }
+.needle { transform-box: fill-box; animation: needle 9s ease-in-out infinite; }
 @keyframes equalize { 0%,100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
-.eq-bar { transform-origin: bottom; animation: equalize 1.6s ease-in-out infinite; }
+.eq-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: equalize 1.6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
