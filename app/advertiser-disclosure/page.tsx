@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CommercialDisclosure } from "@/components/DisclosureNotice";
-import { LegalBody, Verify } from "@/components/Legal";
+import { LegalBody } from "@/components/Legal";
 import { PageEnd, PageHero, Section } from "@/components/PageShell";
 import { commercial, site } from "@/lib/config";
 import { buildMetadata } from "@/lib/seo";
@@ -14,9 +14,8 @@ export default function Page() {
       <PageHero path="/advertiser-disclosure" title="Advertiser & commercial relationship disclosure" intro="Who runs this site, how it makes money and who provides the subscription you would be buying." cta={false} />
       <Section>
         <CommercialDisclosure />
-        <div className="mt-6"><Verify>Every row above comes from environment variables (see .env.example). Fill each one with the real arrangement and keep it accurate. Do not publish with unset rows or claim authorization you cannot document.</Verify></div>
       </Section>
-      <LegalBody updated="December 2026 (draft)">
+      <LegalBody updated="December 11, 2026">
         <h2>Who owns and operates this website</h2>
         <p>{site.name} ({site.domain}) is owned and operated by {site.legalEntity}.</p>
         <h2>What services we offer</h2>

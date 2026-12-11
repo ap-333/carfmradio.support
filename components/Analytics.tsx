@@ -17,6 +17,12 @@ export default function Analytics() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    // Honor Global Privacy Control: treat it as a standing "decline" and never load tags.
+    if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true) {
+      setChoice("denied");
+      setReady(true);
+      return;
+    }
     try {
       const v = localStorage.getItem(KEY);
       if (v === "granted" || v === "denied") setChoice(v);
